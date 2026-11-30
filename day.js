@@ -274,6 +274,15 @@ function renderDay(n) {
     '<p class="callout text-secondary day-lede">' + A.esc(d.desc) + '</p>' +
   '</header>';
 
+  if (n >= 31 && n <= 60) {
+    html += '<section class="card" aria-label="Current implementation guidance">' +
+      '<h2 class="card-title">Foundry implementation note · November 30, 2026</h2>' +
+      '<p class="callout text-secondary">This original tutorial is preserved. Portal paths, SDK APIs and role names may describe an older or classic workflow. Before running snippets, select a matching current quickstart and verify the SDK version, endpoint and scoped roles. ' +
+      '<a href="https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/sdk-overview" target="_blank" rel="noopener noreferrer">Current SDK guide</a> · ' +
+      '<a href="https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry" target="_blank" rel="noopener noreferrer">Current Foundry RBAC</a> · ' +
+      '<a href="#/december">Return to December studio</a></p></section>';
+  }
+
   if (!t) {
     return html +
       '<section class="card"><div class="empty-state">' + A.icon('i-book') +

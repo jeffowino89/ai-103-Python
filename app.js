@@ -57,7 +57,8 @@ function defaults() {
     notes: {},          // { [day]: string }
     quizResults: {},    // { [day]: { score, total, at } }
     examAttempts: [],   // [{ at, mode, score, correct, total, perDomain, durationMin }]
-    achievements: {}    // { [badgeId]: ISO date unlocked }
+    achievements: {},   // { [badgeId]: ISO date unlocked }
+    december: { version: 1, checks: {}, notes: {}, answers: {}, proofs: {}, evidence: {}, selected: 1, capacity: 90 }
   };
 }
 function load() {
@@ -278,7 +279,7 @@ function renderToday() {
           '<div class="stat-chips">' +
             '<span class="stat-chip">' + icon('i-clock') + '<strong>' + fmtHours(totalHours()) + 'h</strong>&nbsp;logged</span>' +
             '<span class="stat-chip">' + icon('i-check') + '<strong>' + totalTasksDone() + '</strong>&nbsp;tasks done</span>' +
-            '<span class="stat-chip">' + icon('i-target') + '<strong>' + Math.round(readiness * 100) + '%</strong>&nbsp;exam readiness</span>' +
+            '<span class="stat-chip">' + icon('i-target') + '<strong>' + Math.round(readiness * 100) + '%</strong>&nbsp;self-rated coverage</span>' +
           '</div>' +
         '</div>' +
       '</section>';
@@ -304,7 +305,7 @@ function renderToday() {
         '<span class="stat-chip">' + icon('i-flame') + '<strong>' + st + '</strong>&nbsp;day streak</span>' +
         '<span class="stat-chip">' + icon('i-clock') + '<strong>' + fmtHours(totalHours()) + 'h</strong>&nbsp;logged</span>' +
         '<span class="stat-chip">' + icon('i-check') + '<strong>' + totalTasksDone() + '</strong>/' + TOTAL_TASKS + '&nbsp;tasks</span>' +
-        '<span class="stat-chip">' + icon('i-target') + '<strong>' + Math.round(readiness * 100) + '%</strong>&nbsp;exam readiness</span>' +
+        '<span class="stat-chip">' + icon('i-target') + '<strong>' + Math.round(readiness * 100) + '%</strong>&nbsp;self-rated coverage</span>' +
       '</div>' +
     '</div>' +
   '</section>';
@@ -444,13 +445,13 @@ function renderExam() {
   var html = '<header class="view-header"><h1 class="large-title">AI-103 Exam Tracker</h1>' +
     '<p class="subtitle">Developing AI Apps and Agents on Azure · Passing score: 700 / 1000</p></header>';
 
-  html += '<section class="card hero" aria-label="Overall readiness">' +
+  html += '<section class="card hero" aria-label="Self-rated objective coverage">' +
     '<span class="hero-ring">' + ring(readiness, 130, 11, 'var(--blue)',
       '<span class="ring-pct" style="font-size:26px">' + Math.round(readiness * 100) + '%</span>' +
-      '<span class="ring-sub caption">ready</span>') + '</span>' +
+      '<span class="ring-sub caption">self-rated</span>') + '</span>' +
     '<div class="hero-info">' +
-      '<div class="hero-day" style="font-size:28px">Overall readiness</div>' +
-      '<p class="callout text-secondary">Weighted average across the five exam domains using the official weights. Check a skill only when you could apply it hands-on, not just recognize it.</p>' +
+      '<div class="hero-day" style="font-size:28px">Self-rated objective coverage</div>' +
+      '<p class="callout text-secondary">Weighted checklist coverage across the five domains. This self-rating is not an exam-score prediction. Check a skill only when you can apply it hands-on.</p>' +
     '</div>' +
   '</section>';
 
@@ -626,7 +627,7 @@ function renderSidebarFoot() {
   var n = journeyComplete() ? 90 : currentDay();
   var pct = overallPct();
   sidebarFoot.innerHTML = ring(pct, 44, 5, 'var(--green)', '') +
-    '<span><span class="foot-num">Day ' + n + ' of 90</span><br>' +
+    '<span><span class="foot-num">' + (currentRoute() === 'december' ? 'Original journey' : 'Day ' + n + ' of 90') + '</span><br>' +
     '<span class="foot-sub">' + Math.round(pct * 100) + '% of tasks done</span></span>';
 }
 
@@ -711,6 +712,7 @@ function setStartDate(val) {
 
 /* ------------------------------ router ------------------------------ */
 var routes = {
+  december: function () { return window.AI103December ? window.AI103December.render() : ''; },
   today: renderToday,
   roadmap: renderRoadmap,
   exam: renderExam,
@@ -738,7 +740,7 @@ function currentRoute() {
     if (dn >= 1 && dn <= 90) { dayParam = dn; return 'day'; }
   }
   dayParam = null;
-  return routes[h] ? h : 'today';
+  return routes[h] ? h : 'december';
 }
 function updateNav(route) {
   var items = document.querySelectorAll('.nav-item');
@@ -752,6 +754,7 @@ function updateNav(route) {
 var lastRoute = null;
 function render() {
   var route = currentRoute();
+  document.body.classList.toggle('december-mode', route === 'december');
   var routeKey = route === 'day' ? 'day/' + dayParam : route;
   var animate = routeKey !== lastRoute;
   lastRoute = routeKey;

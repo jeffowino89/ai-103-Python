@@ -1,5 +1,7 @@
 # AI-103 Journey — 90 Days to Azure AI Engineer
 
+**New: December Studio.** A laptop-first December 2026 roadmap now opens by default, with a short diagnostic, conditional Python/identity acceleration, 31 dated sessions, practical Python labs, artifact notes, backup import/export and an objective-to-evidence review. The original 90-day journey and 60-question bank remain intact. See [the curriculum review](docs/DECEMBER-2026.md) and [Mac lab instructions](labs/december/README.md). Practice points are percentage-based refreshers, not Microsoft's scaled exam score; the Exam Tracker shows self-rated coverage.
+
 A zero-dependency, Apple-style static web app that guides a working engineer through
 90 days of preparation for **Microsoft Exam AI-103: Developing AI Apps and Agents on Azure**,
 starting from Python foundations and ending at exam day — with a built-in Azure spend tracker
@@ -31,8 +33,8 @@ python3 -m http.server 8000
 | --- | --- |
 | **Today** | Day N of 90 (computed from your start date), animated progress ring, phase badge, streak counter, hours/tasks/readiness chips, today's checklist, resource links, hour logging, a "next up" preview, plus stats and achievements cards. |
 | **Roadmap** | All 90 days across 3 phases / 13 weeks. Collapsible weeks and days, per-phase progress bars, domain-tagged chips, animated task checkboxes. |
-| **Exam Tracker** | The 5 official AI-103 skill domains with their real skills measured, weighted readiness ring (passing score 700/1000), and per-skill confidence checkboxes. |
-| **Practice** | Full 40-question timed mock (100 min, weighted by official domain shares, scored to 1000) and a 10-question quick drill with instant feedback — attempt history persisted. |
+| **Exam Tracker** | The 5 official AI-103 skill domains with their real skills measured, weighted self-rated coverage ring, and per-skill confidence checkboxes. |
+| **Practice** | Full 40-question timed mock (100 min, weighted by official domain shares, practice points to 1000, not an official score) and a 10-question quick drill with instant feedback — attempt history persisted. |
 | **Library** | Every resource link from all 90 days, deduplicated by URL, grouped by domain, with live filter and "used in Day N" cross-references. |
 | **Azure Lab & Budget** | Monthly spend ring against $150 (green → orange → red at 60%/85%/100%), itemized spend log, recommended free/low-cost service setup, and cost guardrails. |
 | **Settings** | Start date, dark/light theme (dark default), JSON export, and full reset. |
@@ -66,7 +68,8 @@ All state lives in your browser's `localStorage` under the key `ai103journey.v1`
 }
 ```
 
-- **Export:** Settings → *Export JSON* downloads the full state object.
+- **Export:** December Studio → *Export progress* (or Settings → *Export JSON*) downloads the full state object.
+- **Import:** December Studio → *Import backup* accepts old Journey exports and new backups; it merges original progress while preserving existing notes.
 - **Reset:** Settings → *Reset all data* clears localStorage after a confirmation.
 - Progress is per-browser/device; the export file is your backup/portable copy.
 
