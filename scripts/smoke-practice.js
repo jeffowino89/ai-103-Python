@@ -125,7 +125,7 @@ ok(qAttempt.mode === 'quick' && qAttempt.total === 10 && qAttempt.score === 1000
 /* ---- History rendering with a persisted attempt ---- */
 global.window.AI103.state.examAttempts.push(attempt, qAttempt);
 const hist = P.render();
-ok(hist.includes('PASS'), 'history: PASS badge missing');
+ok(hist.includes('TARGET MET'), 'history: practice target badge missing');
 ok(hist.includes('700'), 'history: score missing');
 ok(!hist.includes('No attempts yet'), 'history: empty state shown with attempts');
 
@@ -134,4 +134,4 @@ if (failures.length) {
   failures.slice(0, 20).forEach((f) => console.error('  • ' + f));
   process.exit(1);
 }
-console.log('OK — practice.js smoke test passed (sampling 12/14/5/5/4, scoring 28/40→700 PASS, attempt shape verified)');
+console.log('OK — practice.js smoke test passed (sampling 12/14/5/5/4, scoring 28/40→700 practice points, attempt shape verified)');

@@ -262,8 +262,8 @@ function renderLanding() {
   html += '<div class="mode-grid" role="group" aria-label="Choose a practice mode">' +
     modeCard('full', 'i-doc-check', 'full',
       'Full Practice Exam',
-      '40 questions sampled by official domain weights, a 100-minute countdown, and a 1000-point score. No feedback until you submit — just like the real thing. Pass mark: 700.',
-      [['i-clock', '100 min'], ['i-target', '40 questions'], ['i-doc-check', 'Pass at 700']]) +
+      '40 questions sampled by domain, with a 100-minute countdown. Authored refresher questions; percentage-based practice points are not Microsoft’s scaled exam score. Personal practice target: 70%.',
+      [['i-clock', '100 min'], ['i-target', '40 questions'], ['i-doc-check', '70% practice target']]) +
     modeCard('quick', 'i-sparkle', 'quick',
       'Quick Drill',
       '10 random questions from any domain, untimed, with instant feedback and an explanation after each answer.',
@@ -277,7 +277,7 @@ function renderLanding() {
   if (!attempts.length) {
     html += '<div class="empty-state">' + A.icon('i-doc-check') +
       '<span class="empty-title">No attempts yet</span>' +
-      '<span class="empty-sub">Take a full mock to see where you stand against the 700 pass mark.</span></div>';
+      '<span class="empty-sub">Take a practice run to identify topics to revisit.</span></div>';
   } else {
     attempts.forEach(function (a) {
       var pass = a.score >= PASS_SCORE;
@@ -288,7 +288,7 @@ function renderLanding() {
             (a.durationMin != null ? ' · ' + a.durationMin + ' min' : '') + '</span>' +
         '</span>' +
         '<span class="attempt-score">' + a.score + '</span>' +
-        '<span class="attempt-badge ' + (pass ? 'pass' : 'fail') + '">' + (pass ? 'PASS' : 'FAIL') + '</span>' +
+        '<span class="attempt-badge ' + (pass ? 'pass' : 'fail') + '">' + (pass ? 'TARGET MET' : 'REVIEW') + '</span>' +
       '</div>';
     });
   }
@@ -449,12 +449,12 @@ function renderResults() {
   html += '<section class="card hero" aria-label="Score summary">' +
     '<span class="hero-ring">' + ring(a.score / 1000, 150, 12, color,
       '<span class="ring-pct" style="font-size:34px">' + a.score + '</span>' +
-      '<span class="ring-sub caption">of 1000</span>') + '</span>' +
+      '<span class="ring-sub caption">practice points</span>') + '</span>' +
     '<div class="hero-info">' +
-      '<div class="result-verdict ' + (a.pass ? 'pass' : 'fail') + '">' + (a.pass ? 'PASS' : 'FAIL') + '</div>' +
+      '<div class="result-verdict ' + (a.pass ? 'pass' : 'fail') + '">' + (a.pass ? 'TARGET MET' : 'REVIEW') + '</div>' +
       '<p class="callout text-secondary">' + (a.pass
-        ? 'You cleared the 700 pass mark. Keep the streak going — consistency beats cramming.'
-        : 'Below the 700 pass mark. Check the domain breakdown below and drill the weak spots.') + '</p>' +
+        ? 'You met the 70% practice target. Use fresh official practice and lab evidence to assess readiness.'
+        : 'Below the practice target. Check the domain breakdown and revisit the weak topics.') + '</p>' +
       '<div class="stat-chips">' +
         '<span class="stat-chip">' + A.icon('i-check') + '<strong>' + a.correct + '</strong>/' + a.total + '&nbsp;correct</span>' +
         '<span class="stat-chip">' + A.icon('i-clock') + '<strong>' + a.durationMin + '</strong>&nbsp;min</span>' +

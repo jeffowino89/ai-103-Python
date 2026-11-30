@@ -28,6 +28,7 @@ var timerId = null;
 var rootEl = null;
 var toastEl = null;
 var toastTimer = null;
+var focusTarget = null;    // December session captured when a work block starts
 
 function pad2(n) { return (n < 10 ? '0' : '') + n; }
 function fmt(ms) {
@@ -66,6 +67,7 @@ function stopInterval() {
 
 function start() {
   if (phase === PHASE_IDLE) {
+    focusTarget = window.AI103December ? window.AI103December.focusTarget() : null;
     phase = PHASE_WORK;
     deadline = Date.now() + workMin * 60000;
   } else if (paused) {
@@ -113,14 +115,15 @@ function finishWork() {
   stopInterval();
   var day = A.journeyComplete() ? 90 : A.currentDay();
   var hours = Math.round(workMin / 60 * 10) / 10;
-  A.logHours(day, hours);
+  if (focusTarget && window.AI103December) window.AI103December.logFocus(focusTarget.day, workMin);
+  else A.logHours(day, hours);
   phase = PHASE_BREAK;
   paused = false;
   justFinished = true;
   deadline = Date.now() + breakMin * 60000;
   startInterval();
   paint();
-  toast('Logged ' + hours + 'h to Day ' + day);
+  toast(focusTarget ? 'Logged ' + workMin + ' min to December ' + focusTarget.day : 'Logged ' + hours + 'h to Day ' + day);
 }
 
 function finishBreak() {
