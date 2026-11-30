@@ -45,6 +45,10 @@ The capstone is a **public-opportunity triage assistant**, connecting the learne
 
 December extends the same `ai103journey.v1` localStorage object with a `december` field. Original task IDs, notes, hours, quizzes, skills, attempts, spend and achievements are retained. The new default route is `#/december`; all old routes work.
 
+The existing Focus timer captures the selected December session when a block starts and logs minutes into December progress, without changing original journey hours. Changing views during a block does not move its destination.
+
+The Azure preview workflow now skips the unnecessary Oryx build for this static app and avoids installing OIDC helper packages into the deployable folder. A duplicate workflow referencing an absent generic deployment token was removed; the resource-specific deployment workflow and its existing secret remain the deployment path.
+
 Export backs up the complete state. Import accepts old Journey exports and new backups. Original tasks are unioned, existing notes/quiz results win conflicts, per-day hours use the maximum rather than being summed, and duplicate attempt/spend IDs are skipped. A new backup replaces December state only after explicit in-app confirmation. Import rejects invalid structures and only accepts known fields. Cross-origin data cannot be discovered automatically; export from the old browser/origin, then import on the new one. No account or cross-device sync is implied.
 
 ## Validation

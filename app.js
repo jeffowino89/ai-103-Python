@@ -58,7 +58,7 @@ function defaults() {
     quizResults: {},    // { [day]: { score, total, at } }
     examAttempts: [],   // [{ at, mode, score, correct, total, perDomain, durationMin }]
     achievements: {},   // { [badgeId]: ISO date unlocked }
-    december: { version: 1, checks: {}, notes: {}, answers: {}, proofs: {}, evidence: {}, selected: 1, capacity: 90 }
+    december: { version: 1, checks: {}, notes: {}, answers: {}, proofs: {}, evidence: {}, focusMinutes: {}, selected: 1, capacity: 90 }
   };
 }
 function load() {
